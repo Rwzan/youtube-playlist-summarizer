@@ -442,9 +442,14 @@ def summarize_audio(title: str, audio_path: Path) -> tuple[str, str]:
         raise RuntimeError("Gemini Files API returned an incomplete file reference.")
 
     prompt = (
-        f"Summarize the following YouTube video audio titled '{title}'. "
+        f"Analyze the following YouTube video audio titled '{title}' for someone deciding whether to watch it. "
         f"Write in {SUMMARY_LANGUAGE}. "
-        "Provide a 2-sentence overview followed by 3–5 key bullet points."
+        "Describe exactly what the video contains and which subjects it covers. "
+        "Return a 2–3 sentence overview, then Markdown bullet points for: "
+        "the main topics and subtopics, concrete concepts or terms explained, "
+        "examples or demonstrations included, and the likely intended audience or required prior knowledge. "
+        "Do not write a tutorial or add lessons that are not present in the video. "
+        "Be specific and omit promotional, introductory, and motivational filler."
     )
     audio_part = genai_types.Part.from_uri(
         file_uri=uploaded_file.uri,
@@ -517,9 +522,15 @@ def cleanup_successful_audio(audio_path: Path, uploaded_file_name: str):
 def summarize_text(title: str, transcript: str) -> str:
     """استخدام Gemini لتلخيص نص الفيديو."""
     prompt = (
-        f"Summarize the following YouTube video transcript titled '{title}'. "
+        f"Analyze the following YouTube video transcript titled '{title}' for someone deciding whether to watch it. "
         f"Write in {SUMMARY_LANGUAGE}. "
-        "Provide a 2-sentence overview followed by 3–5 key bullet points:\n\n"
+        "Describe exactly what the video contains and which subjects it covers. "
+        "Return a 2–3 sentence overview, then Markdown bullet points for: "
+        "the main topics and subtopics, concrete concepts or terms explained, "
+        "examples or demonstrations included, and the likely intended audience or required prior knowledge. "
+        "Do not write a tutorial or add lessons that are not present in the video. "
+        "Be specific and omit promotional, introductory, and motivational filler.\n\n"
+        "Transcript:\n"
         f"{transcript}"
     )
     response = client.models.generate_content(
@@ -759,9 +770,9 @@ def summarize_playlist(playlist_url: str, only_video_id: str | None = None):
 
 
 PLAYLISTS = [
-    "https://www.youtube.com/playlist?list=PLIR-0prHqB0zyjX24hRp-W7H9cdvGdblN",
-    "https://www.youtube.com/playlist?list=PLV5pPixZOW_4",
-    "https://www.youtube.com/playlist?list=PLvwUQkIvWW_Butdcp2C7tZHSfeOi6KbkS",
+    "https://www.youtube.com/playlist?list=PLiRL7CfiWlYHmWIr1JH4CzFudqisog5oj",
+    "https://www.youtube.com/playlist?list=PL_r1ECcrkQPh5TzVaoQHfsi4c2vNcry99",
+    "https://www.youtube.com/playlist?list=PLTDREejaNLGRXQydDwhBdhfwqU0suvWhg",
 ]
 
 

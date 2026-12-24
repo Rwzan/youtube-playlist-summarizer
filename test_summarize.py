@@ -144,8 +144,29 @@ class AudioFallbackTests(unittest.TestCase):
             request["contents"][1].file_data.file_uri,
             uploaded_file.uri,
         )
+        self.assertIn("deciding whether to watch it", request["contents"][0])
+        self.assertIn("Do not write a tutorial", request["contents"][0])
         self.assertIn("prompt_token_count=123", output.getvalue())
         self.assertIn("candidates_token_count=45", output.getvalue())
+
+    def test_transcript_prompt_is_optimized_for_topic_discovery(self):
+        response = SimpleNamespace(text="Topic-focused summary")
+        with mock.patch(
+            "summarize.client.models.generate_content",
+            return_value=response,
+        ) as generate:
+            result = summarize.summarize_text(
+                "Distributed Naming",
+                "The transcript discusses DNS and DHTs.",
+            )
+
+        self.assertEqual(result, "Topic-focused summary")
+        request = generate.call_args.kwargs
+        prompt = request["contents"]
+        self.assertIn("deciding whether to watch it", prompt)
+        self.assertIn("the main topics and subtopics", prompt)
+        self.assertIn("Do not write a tutorial", prompt)
+        self.assertIn("The transcript discusses DNS and DHTs.", prompt)
 
     def test_audio_youtube_429_retries_are_limited(self):
         failure = summarize.yt_dlp.utils.DownloadError(

@@ -166,8 +166,14 @@ async function summarizeText(
   const response = await genAI.models.generateContent({
     model: MODEL,
     contents:
-      `Summarize the following YouTube video transcript titled '${title}'. ` +
-      "Provide a 2-sentence overview followed by 3–5 key bullet points:\n\n" +
+      `Analyze the following YouTube video transcript titled '${title}' for someone deciding whether to watch it. ` +
+      "Describe exactly what the video contains and which subjects it covers. " +
+      "Return a 2–3 sentence overview, then Markdown bullet points for: " +
+      "the main topics and subtopics, concrete concepts or terms explained, " +
+      "examples or demonstrations included, and the likely intended audience or required prior knowledge. " +
+      "Do not write a tutorial or add lessons that are not present in the video. " +
+      "Be specific and omit promotional, introductory, and motivational filler.\n\n" +
+      "Transcript:\n" +
       transcript,
   });
   if (!response.text) {

@@ -1,15 +1,21 @@
 # YouTube Playlist Summarizer
 
-A local automation tool that turns YouTube playlists into readable Markdown study notes.
+A local automation tool that turns YouTube playlists into readable Markdown
+study notes.
 
-The program reads a playlist with `yt-dlp`, retrieves Arabic captions for each video when available, sends the transcript to Google's Gemini API, and writes a structured summary for every video. It can also download the audio and send that to Gemini when captions are unavailable.
+The program reads a playlist with `yt-dlp`, retrieves Arabic captions for each
+video when available, sends the transcript to Google's Gemini API, and writes a
+structured summary for every video. It can also download the audio and send that
+to Gemini when captions are unavailable.
 
 Each generated document includes:
 
 - The playlist title, channel, and playlist URL
 - A linked heading for every video
-- A short overview of each video
-- Three to five key bullet points
+- A concise overview of exactly what the video contains
+- The main topics and subtopics covered
+- Concrete concepts, terms, examples, and demonstrations
+- The likely intended audience or required prior knowledge
 - The original video URL
 
 ## How it works
@@ -17,15 +23,16 @@ Each generated document includes:
 1. The playlist URL is read with `yt-dlp`.
 2. The application retrieves an Arabic caption track for a video.
 3. If usable Arabic captions exist, Gemini summarizes the transcript.
-4. In the Python implementation, missing captions fall back to downloading the video's audio and asking Gemini to summarize it.
+4. In the Python implementation, missing captions fall back to downloading the
+   video's audio and asking Gemini to summarize it.
 5. The result is saved in `summaries/` as a Markdown file.
 
 The project contains two implementations:
 
-| Implementation | Entry point | Best for |
-| --- | --- | --- |
-| Deno/TypeScript | `main.ts` | A small, permission-controlled runner that summarizes configured playlists from captions |
-| Python | `summarize.py` | Full-featured runs with audio fallback, progress checkpoints, retries, and single-video testing |
+| Implementation  | Entry point    | Best for                                                                                        |
+| --------------- | -------------- | ----------------------------------------------------------------------------------------------- |
+| Deno/TypeScript | `main.ts`      | A small, permission-controlled runner that summarizes configured playlists from captions        |
+| Python          | `summarize.py` | Full-featured runs with audio fallback, progress checkpoints, retries, and single-video testing |
 
 Both implementations use the `gemini-3.5-flash-lite` Gemini model.
 
@@ -101,13 +108,18 @@ Run the configured playlists:
 deno task start
 ```
 
-The Deno task uses restricted permissions: it allows network access to Google's Gemini endpoint, project-file access, the API-key environment variable, and running `python`.
+The Deno task uses restricted permissions: it allows network access to Google's
+Gemini endpoint, project-file access, the API-key environment variable, and
+running `python`.
 
 ## Configured playlists
 
-The playlist URLs are listed in `PLAYLISTS` at the end of `main.ts` and near the end of `summarize.py`. Edit that array to change the playlists processed by a normal run.
+The playlist URLs are listed in `PLAYLISTS` at the end of `main.ts` and near the
+end of `summarize.py`. Edit that array to change the playlists processed by a
+normal run.
 
-The Python implementation can also process an arbitrary playlist at any time without editing the source file.
+The Python implementation can also process an arbitrary playlist at any time
+without editing the source file.
 
 ## Output and progress
 
@@ -115,11 +127,14 @@ Generated Markdown files are saved in `summaries/`.
 
 The Python implementation stores additional per-playlist state:
 
-- `summaries/*.md.progress.json` tracks completed, reused, and failed video summaries.
+- `summaries/*.md.progress.json` tracks completed, reused, and failed video
+  summaries.
 - `summaries/*.md.bak` keeps a backup before an output file is rewritten.
 - `.audio_cache/` temporarily stores downloaded MP3 files.
 
-Progress can be reused when a run is restarted. A completed summary is not summarized again, and successful audio summaries have their temporary MP3 and Gemini file removed.
+Progress can be reused when a run is restarted. A completed summary is not
+summarized again, and successful audio summaries have their temporary MP3 and
+Gemini file removed.
 
 ## Configuration
 
@@ -127,7 +142,8 @@ The following settings are available in `summarize.py`:
 
 - `ALLOW_OTHER_LANGUAGES`: allow caption languages other than Arabic
 - `SUMMARY_LANGUAGE`: generated summary language; English is the default
-- `COOKIES_BROWSER`: set to a browser such as `firefox` if YouTube requires browser cookies
+- `COOKIES_BROWSER`: set to a browser such as `firefox` if YouTube requires
+  browser cookies
 
 The Deno implementation currently processes Arabic subtitles only.
 
