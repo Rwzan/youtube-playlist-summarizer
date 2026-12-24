@@ -1,42 +1,148 @@
 # YouTube Playlist Summarizer
 
-The Deno/TypeScript entry point is `main.ts`. It uses Gemini through the
-`@google/genai` SDK and keeps `yt-dlp` as the YouTube extraction engine,
-invoked through the installed Python interpreter.
+A local automation tool that turns YouTube playlists into readable Markdown study notes.
+
+The program reads a playlist with `yt-dlp`, retrieves Arabic captions for each video when available, sends the transcript to Google's Gemini API, and writes a structured summary for every video. It can also download the audio and send that to Gemini when captions are unavailable.
+
+Each generated document includes:
+
+- The playlist title, channel, and playlist URL
+- A linked heading for every video
+- A short overview of each video
+- Three to five key bullet points
+- The original video URL
+
+## How it works
+
+1. The playlist URL is read with `yt-dlp`.
+2. The application retrieves an Arabic caption track for a video.
+3. If usable Arabic captions exist, Gemini summarizes the transcript.
+4. In the Python implementation, missing captions fall back to downloading the video's audio and asking Gemini to summarize it.
+5. The result is saved in `summaries/` as a Markdown file.
+
+The project contains two implementations:
+
+| Implementation | Entry point | Best for |
+| --- | --- | --- |
+| Deno/TypeScript | `main.ts` | A small, permission-controlled runner that summarizes configured playlists from captions |
+| Python | `summarize.py` | Full-featured runs with audio fallback, progress checkpoints, retries, and single-video testing |
+
+Both implementations use the `gemini-3.5-flash-lite` Gemini model.
 
 ## Requirements
 
-- Deno 2.9 or later
-- Python with `yt-dlp` installed (`python -m pip install yt-dlp`)
-- A Gemini API key
+### Shared requirements
 
-Set the API key in PowerShell, then start the app:
+- A [Google Gemini API key](https://ai.google.dev/gemini-api/docs/api-key)
+- `yt-dlp`
+- Internet access
+
+Set the API key in PowerShell:
 
 ```powershell
 $env:GEMINI_API_KEY = "your-api-key"
+```
+
+### Deno implementation
+
+- Deno 2.9 or later
+- Python available as `python`
+- Python package `yt-dlp`
+
+Install `yt-dlp`:
+
+```powershell
+python -m pip install yt-dlp
+```
+
+### Python implementation
+
+- Python 3.11 or later is recommended
+- Python packages `yt-dlp` and `google-genai`
+- FFmpeg for the audio fallback
+
+Install the Python dependencies:
+
+```powershell
+python -m pip install yt-dlp google-genai
+```
+
+Install FFmpeg and ensure `ffmpeg.exe` is available on `PATH`.
+
+## Quick start
+
+### Recommended Python implementation
+
+Run all playlists configured in `summarize.py`:
+
+```powershell
+python summarize.py
+```
+
+Process one custom playlist:
+
+```powershell
+python summarize.py --playlist-url "https://www.youtube.com/playlist?list=YOUR_PLAYLIST_ID"
+```
+
+Process one video from a custom playlist:
+
+```powershell
+python summarize.py --playlist-url "https://www.youtube.com/playlist?list=YOUR_PLAYLIST_ID" --video-id VIDEO_ID
+```
+
+The `--video-id` option requires `--playlist-url`.
+
+### Deno implementation
+
+Run the configured playlists:
+
+```powershell
 deno task start
 ```
 
-The Deno task grants network access only to Google's Gemini API, reads and
-writes within the project directory, reads the API-key environment variable,
-and permits launching Python for `yt-dlp`.
+The Deno task uses restricted permissions: it allows network access to Google's Gemini endpoint, project-file access, the API-key environment variable, and running `python`.
 
-Run `deno task check`, `deno task fmt`, or `deno task lint` for validation.
-The existing `summarize.py` remains available as the original Python
-implementation.
+## Configured playlists
 
-Generated playlist summaries and Python progress files are saved in the
-`summaries/` directory.
+The playlist URLs are listed in `PLAYLISTS` at the end of `main.ts` and near the end of `summarize.py`. Edit that array to change the playlists processed by a normal run.
 
-## Python audio fallback
+The Python implementation can also process an arbitrary playlist at any time without editing the source file.
 
-The Python implementation uses FFmpeg for videos with no usable captions.
-Install FFmpeg and make sure `ffmpeg.exe` is on `PATH`. Failed audio summaries
-are cached in `.audio_cache/`; successful summaries remove the cached MP3 and
-the uploaded Gemini file.
+## Output and progress
 
-To test the fallback on one video without processing its full playlist:
+Generated Markdown files are saved in `summaries/`.
+
+The Python implementation stores additional per-playlist state:
+
+- `summaries/*.md.progress.json` tracks completed, reused, and failed video summaries.
+- `summaries/*.md.bak` keeps a backup before an output file is rewritten.
+- `.audio_cache/` temporarily stores downloaded MP3 files.
+
+Progress can be reused when a run is restarted. A completed summary is not summarized again, and successful audio summaries have their temporary MP3 and Gemini file removed.
+
+## Configuration
+
+The following settings are available in `summarize.py`:
+
+- `ALLOW_OTHER_LANGUAGES`: allow caption languages other than Arabic
+- `SUMMARY_LANGUAGE`: generated summary language; English is the default
+- `COOKIES_BROWSER`: set to a browser such as `firefox` if YouTube requires browser cookies
+
+The Deno implementation currently processes Arabic subtitles only.
+
+## Development commands
+
+Run Deno validation:
 
 ```powershell
-python summarize.py --playlist-url "https://www.youtube.com/playlist?list=PLwKVf1BjLgzUL109Y9wkZyluxo6Q9Mz08" --video-id GPE7CfQsi5E
+deno task check
+deno task fmt
+deno task lint
+```
+
+Run the Python test suite:
+
+```powershell
+python -m unittest test_summarize.py
 ```
