@@ -1,0 +1,21 @@
+{
+ "GPE7CfQsi5E": {
+  "summary": "This lecture discusses process communication in distributed systems, focusing on request-reply protocols, remote procedure calls (RPC), and remote method invocation (RMI). It explains the underlying architecture of middleware layers and how various communication methods are implemented.\n\n*   **Communication Protocols:** The lecture covers request-reply protocols (like send and receive), emphasizing their role in facilitating communication between client and server processes in distributed systems.\n*   **Remote Procedure Calls (RPC):** RPC allows a program to execute a procedure located on another computer in a network, abstracting the network details to make it look like a local call.\n*   **Remote Method Invocation (RMI):** RMI extends RPC to object-oriented programming, enabling an object on one Java Virtual Machine to invoke methods on an object in another JVM.\n*   **Middleware Layers:** The communication mechanism relies on a middleware layer divided into lower-level connection protocols and upper-level invocation protocols to manage process interactions.\n*   **Reliability and Handling Failures:** The video highlights protocol enhancements for handling message delivery guarantees, retransmissions, and duplicate request filtering to ensure robust distributed communication.",
+  "source": "audio"
+ },
+ "XVHn7RZ30yE": {
+  "error": "No usable captions found for this video."
+ },
+ "n16oPehuUZU": {
+  "error": "No usable captions found for this video."
+ },
+ "b9z5Sa95c9I": {
+  "error": "No usable captions found for this video."
+ },
+ "ZPuYO2Et0L4": {
+  "error": "No usable captions found for this video."
+ },
+ "Vfo69TIQPrk": {
+  "error": "No usable captions found for this video."
+ }
+}
