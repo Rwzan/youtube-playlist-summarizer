@@ -759,9 +759,9 @@ def summarize_playlist(playlist_url: str, only_video_id: str | None = None):
 
 
 PLAYLISTS = [
-    "https://www.youtube.com/playlist?list=PLgAqrVq84PDcg55xnbUBHuLS8tWul6-kF",
-    "https://www.youtube.com/playlist?list=PLwKVf1BjLgzUL109Y9wkZyluxo6Q9Mz08",
-    "https://www.youtube.com/playlist?list=PL1X65tGfsa62ipyFCaBc0Fzzlqcr7unfT",
+    "https://www.youtube.com/playlist?list=PLIR-0prHqB0zyjX24hRp-W7H9cdvGdblN",
+    "https://www.youtube.com/playlist?list=PLV5pPixZOW_4",
+    "https://www.youtube.com/playlist?list=PLvwUQkIvWW_Butdcp2C7tZHSfeOi6KbkS",
 ]
 
 

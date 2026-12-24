@@ -7,21 +7,41 @@
 ## 1. [lect02](https://www.youtube.com/watch?v=sjG1rJlkuc0)
 **Video Link:** https://www.youtube.com/watch?v=sjG1rJlkuc0
 
-*Transcript unavailable or error occurred: No usable captions found for this video.*
+This video lecture provides an introduction to the virtual machine environment used in the course, covering its components and software setup. 
+
+* The instructor introduces the concept of virtual machines (VMs) and explains that they are pre-configured software environments used for the course, helping students avoid configuration issues.
+* Different VM software options are discussed, with VMware being the primary choice for the course, although alternatives like VirtualBox and Microsoft Hyper-V are also mentioned.
+* The video reviews the tools and Integrated Development Environments (IDEs) available within the VM, such as various versions of Visual Studio (2006, 2010, etc.).
+* The lecture highlights the importance of using specific path and environment setups to ensure seamless compilation and execution of code within the virtual machine.
 
 ---
 
 ## 2. [lect03](https://www.youtube.com/watch?v=8AGzS0L8zi8)
 **Video Link:** https://www.youtube.com/watch?v=8AGzS0L8zi8
 
-*Transcript unavailable or error occurred: No usable captions found for this video.*
+Here's a summary of the 'lect03' video:
+
+This video is about file compilation, process execution, and process management using a command-line interface, likely in a Linux or Unix-like environment. It covers compiling source code into executable files, managing system processes, and handling program tasks and functions.
+
+* Compiling source code (like `hello.c`) into executable files (`hello.exe`) using command-line compilers like `cc`.
+* Running executable files and handling program tasks, including executing programs with or without specific flags.
+* Managing processes and system tasks, such as process IDs and system tasks.
+* Integrating functions and managing process execution, specifically focusing on process and function integration and system tasks.
 
 ---
 
 ## 3. [lect04 Screen Stream](https://www.youtube.com/watch?v=6TN6KBVbniU)
 **Video Link:** https://www.youtube.com/watch?v=6TN6KBVbniU
 
-*Transcript unavailable or error occurred: No usable captions found for this video.*
+Here's a summary of the 'lect04 Screen Stream' video:
+
+This lecture covers fundamental concepts in the BVM (Block-based Virtual Machine), focusing on creating, ranking, and obtaining unique identifiers for parent-child tasks and tasks assigned to different departments. Key topics include utilizing the Virtual Machine, setting up Visual Studio environments, and managing library folders and network connections.
+
+* **BVM Fundamentals:** Explores creating and ranking tasks, assigning unique identifiers, and handling inter-departmental task assignments.
+* **Development Environment:** Guides setting up the BVM and Visual Studio (versions 6 and 2013) on virtual machines like Windows 7 and Linux.
+* **Tool and Library Management:** Discusses using specific library folders (e.g., `BBV_R_UNIT`) and tools for managing network configurations.
+* **Scripting and Compilation:** Details the process of compiling scripts, managing workspaces, and using execution blocks (`executables`) for task management.
+* **Error Handling and Troubleshooting:** Highlights common pitfalls in task execution and library paths, providing solutions for smooth integration.
 
 ---
 

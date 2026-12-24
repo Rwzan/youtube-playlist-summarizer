@@ -1,12 +1,15 @@
 {
  "sjG1rJlkuc0": {
-  "error": "No usable captions found for this video."
+  "summary": "This video lecture provides an introduction to the virtual machine environment used in the course, covering its components and software setup. \n\n* The instructor introduces the concept of virtual machines (VMs) and explains that they are pre-configured software environments used for the course, helping students avoid configuration issues.\n* Different VM software options are discussed, with VMware being the primary choice for the course, although alternatives like VirtualBox and Microsoft Hyper-V are also mentioned.\n* The video reviews the tools and Integrated Development Environments (IDEs) available within the VM, such as various versions of Visual Studio (2006, 2010, etc.).\n* The lecture highlights the importance of using specific path and environment setups to ensure seamless compilation and execution of code within the virtual machine.",
+  "source": "audio"
  },
  "8AGzS0L8zi8": {
-  "error": "No usable captions found for this video."
+  "summary": "Here's a summary of the 'lect03' video:\n\nThis video is about file compilation, process execution, and process management using a command-line interface, likely in a Linux or Unix-like environment. It covers compiling source code into executable files, managing system processes, and handling program tasks and functions.\n\n* Compiling source code (like `hello.c`) into executable files (`hello.exe`) using command-line compilers like `cc`.\n* Running executable files and handling program tasks, including executing programs with or without specific flags.\n* Managing processes and system tasks, such as process IDs and system tasks.\n* Integrating functions and managing process execution, specifically focusing on process and function integration and system tasks.",
+  "source": "audio"
  },
  "6TN6KBVbniU": {
-  "error": "No usable captions found for this video."
+  "summary": "Here's a summary of the 'lect04 Screen Stream' video:\n\nThis lecture covers fundamental concepts in the BVM (Block-based Virtual Machine), focusing on creating, ranking, and obtaining unique identifiers for parent-child tasks and tasks assigned to different departments. Key topics include utilizing the Virtual Machine, setting up Visual Studio environments, and managing library folders and network connections.\n\n* **BVM Fundamentals:** Explores creating and ranking tasks, assigning unique identifiers, and handling inter-departmental task assignments.\n* **Development Environment:** Guides setting up the BVM and Visual Studio (versions 6 and 2013) on virtual machines like Windows 7 and Linux.\n* **Tool and Library Management:** Discusses using specific library folders (e.g., `BBV_R_UNIT`) and tools for managing network configurations.\n* **Scripting and Compilation:** Details the process of compiling scripts, managing workspaces, and using execution blocks (`executables`) for task management.\n* **Error Handling and Troubleshooting:** Highlights common pitfalls in task execution and library paths, providing solutions for smooth integration.",
+  "source": "audio"
  },
  "ql7IzuGTlFc": {
   "language": "ar-orig",
