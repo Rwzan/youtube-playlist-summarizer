@@ -435,5 +435,34 @@ class PlaylistResumeTests(unittest.TestCase):
         get_audio.assert_not_called()
 
 
+class MainTests(unittest.TestCase):
+    def test_prompts_for_multiple_playlist_urls(self):
+        playlist_urls = [
+            "https://www.youtube.com/playlist?list=first",
+            "https://www.youtube.com/playlist?list=second",
+        ]
+        with (
+            mock.patch("sys.argv", ["summarize.py"]),
+            mock.patch("builtins.input", side_effect=[*playlist_urls, ""]),
+            mock.patch.object(summarize, "summarize_playlist") as summarize_playlist,
+        ):
+            summarize.main()
+
+        self.assertEqual(
+            summarize_playlist.call_args_list,
+            [mock.call(url) for url in playlist_urls],
+        )
+
+    def test_empty_playlist_input_does_not_process_anything(self):
+        with (
+            mock.patch("sys.argv", ["summarize.py"]),
+            mock.patch("builtins.input", return_value=""),
+            mock.patch.object(summarize, "summarize_playlist") as summarize_playlist,
+        ):
+            summarize.main()
+
+        summarize_playlist.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

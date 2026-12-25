@@ -80,13 +80,14 @@ Install FFmpeg and ensure `ffmpeg.exe` is available on `PATH`.
 
 ### Recommended Python implementation
 
-Run all playlists configured in `summarize.py`:
+Run the Python implementation and enter one or more playlist URLs when
+prompted. Submit a blank line when you are done entering URLs:
 
 ```powershell
 python summarize.py
 ```
 
-Process one custom playlist:
+You can also process one custom playlist without prompting:
 
 ```powershell
 python summarize.py --playlist-url "https://www.youtube.com/playlist?list=YOUR_PLAYLIST_ID"
@@ -114,9 +115,9 @@ running `python`.
 
 ## Configured playlists
 
-The playlist URLs are listed in `PLAYLISTS` at the end of `main.ts` and near the
-end of `summarize.py`. Edit that array to change the playlists processed by a
-normal run.
+The Deno implementation reads its playlist URLs from the `PLAYLISTS` array in
+`main.ts`. The Python implementation prompts for playlist URLs at startup, so
+no source edits are needed to change the playlists it processes.
 
 The Python implementation can also process an arbitrary playlist at any time
 without editing the source file.

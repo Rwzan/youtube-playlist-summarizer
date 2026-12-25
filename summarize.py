@@ -769,12 +769,6 @@ def summarize_playlist(playlist_url: str, only_video_id: str | None = None):
     print_playlist_status(title, selected_videos, statuses)
 
 
-PLAYLISTS = [
-    "https://www.youtube.com/playlist?list=PL_r1ECcrkQPh5TzVaoQHfsi4c2vNcry99",
-    "https://www.youtube.com/playlist?list=PLTDREejaNLGRXQydDwhBdhfwqU0suvWhg",
-]
-
-
 def main():
     parser = argparse.ArgumentParser(description="Summarize YouTube playlists.")
     parser.add_argument(
@@ -794,7 +788,20 @@ def main():
         summarize_playlist(args.playlist_url, only_video_id=args.video_id)
         return
 
-    for url in PLAYLISTS:
+    playlist_urls = []
+    while True:
+        url = input(
+            "Enter a YouTube playlist URL (leave blank when finished): "
+        ).strip()
+        if not url:
+            break
+        playlist_urls.append(url)
+
+    if not playlist_urls:
+        print("No playlist URLs entered.")
+        return
+
+    for url in playlist_urls:
         try:
             summarize_playlist(url)
         except Exception as e:
